@@ -1,0 +1,41 @@
+# Model Configuration
+model:
+  name: "BO-LightGBM"
+  type: "classification"
+  
+  # LightGBM parameters
+  lightgbm:
+    objective: "binary"
+    metric: "auc"
+    boosting_type: "gbdt"
+    verbose: -1
+    random_state: 42
+    
+  # Bayesian Optimization parameters
+  bayesian_opt:
+    n_iter: 100
+    n_initial_points: 50
+    cv_folds: 5
+    scoring: "roc_auc"
+    
+  # Search space for hyperparameters
+  search_space:
+    max_depth: [3, 15]
+    n_estimators: [100, 3000]
+    reg_alpha: [0.01, 1.0]
+    min_child_samples: [20, 100]
+    num_leaves: [10, 50]
+    reg_lambda: [0.01, 2.0]
+    subsample: [0.6, 1.0]
+
+# Training parameters
+training:
+  test_size: 0.3
+  random_state: 42
+  stratify: true
+  
+# Preprocessing
+preprocessing:
+  handle_missing: "drop"
+  balance_method: "under_sampling"
+  scaling: false

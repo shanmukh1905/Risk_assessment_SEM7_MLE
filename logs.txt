@@ -1,0 +1,198 @@
+(uni) C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE>python test/test_preprocessing.py
+🧪 PREPROCESSING PIPELINE TESTS
+============================================================
+📁 Project root: C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE
+📂 Src directory: C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE\src
+✅ Python path configured
+
+==================================================
+TEST 1: DATA LOADING
+==================================================
+[PREPROCESSING] Loading raw data...
+[PREPROCESSING] Training data shape: (1687861, 23)
+[PREPROCESSING] Test data shape: (242076, 23)
+✅ Train data loaded: (1687861, 23)
+✅ Test data loaded: (242076, 23)
+📊 Train columns: ['sku', 'national_inv', 'lead_time', 'in_transit_qty', 'forecast_3_month']... (showing first 5)
+🎯 Target distribution: {'No': np.int64(1676567), 'Yes': np.int64(11293)}
+
+==================================================
+TEST 2: MISSING VALUE HANDLING
+==================================================
+📋 Columns with missing values before: 22
+   - national_inv: 1 missing values
+   - lead_time: 100894 missing values
+   - in_transit_qty: 1 missing values
+   - forecast_3_month: 1 missing values
+   - forecast_6_month: 1 missing values
+   - forecast_9_month: 1 missing values
+   - sales_1_month: 1 missing values
+   - sales_3_month: 1 missing values
+   - sales_6_month: 1 missing values
+   - sales_9_month: 1 missing values
+   - min_bank: 1 missing values
+   - potential_issue: 1 missing values
+   - pieces_past_due: 1 missing values
+   - perf_6_month_avg: 1 missing values
+   - perf_12_month_avg: 1 missing values
+   - local_bo_qty: 1 missing values
+   - deck_risk: 1 missing values
+   - oe_constraint: 1 missing values
+   - ppap_risk: 1 missing values
+   - stop_auto_buy: 1 missing values
+   - rev_stop: 1 missing values
+   - went_on_backorder: 1 missing values
+✅ Total missing values after handling: 0
+📊 Shape change: (1687861, 23) → (1687860, 23)
+
+==================================================
+TEST 3: BINARY ENCODING
+==================================================
+🔢 Binary columns to encode: 7
+   - potential_issue: ['No' 'Yes']
+   - deck_risk: ['No' 'Yes']
+   - oe_constraint: ['No' 'Yes']
+   - ppap_risk: ['No' 'Yes']
+   - stop_auto_buy: ['Yes' 'No']
+   - rev_stop: ['No' 'Yes']
+   - went_on_backorder: ['No' 'Yes']
+✅ Binary encoding completed
+   - potential_issue: [0 1] (after encoding)
+   - deck_risk: [0 1] (after encoding)
+   - oe_constraint: [0 1] (after encoding)
+   - ppap_risk: [0 1] (after encoding)
+   - stop_auto_buy: [1 0] (after encoding)
+   - rev_stop: [0 1] (after encoding)
+   - went_on_backorder: [0 1] (after encoding)
+
+==================================================
+TEST 4: FEATURE ENGINEERING
+==================================================
+📊 Original features: 23
+✅ Feature engineering completed
+🆕 New features created: 8
+   - avg_sales_3_6_months
+   - demand_risk_score
+   - inventory_to_sales_ratio
+   - performance_trend
+   - sales_to_forecast_ratio
+   - supplier_risk_score
+   - total_risk_score
+   - transit_to_inventory_ratio
+📊 Final shape: (1687860, 31)
+
+==================================================
+TEST 5: CLASS BALANCING
+==================================================
+📊 Original distribution:
+   - Class 0: 10000 samples (99.01%)
+   - Class 1: 100 samples (0.99%)
+✅ Class balancing completed
+📊 Balanced distribution:
+   - Class 0: 100 samples (50.00%)
+   - Class 1: 100 samples (50.00%)
+
+============================================================
+TEST RESULTS SUMMARY
+============================================================
+DATA LOADING: ✅ PASSED
+MISSING VALUES: ✅ PASSED
+BINARY ENCODING: ✅ PASSED
+FEATURE ENGINEERING: ✅ PASSED
+CLASS BALANCING: ✅ PASSED
+
+📊 Overall: 5/5 tests passed
+🎉 All tests passed! Preprocessing pipeline is ready.
+
+📋 Next steps:
+1. Run: python main.py --mode preprocess
+2. Check processed data in data/processed/
+
+✅ Test suite completed successfully!
+
+(uni) C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE>python main.py --mode preprocess
+🚀 Starting ML Pipeline - Mode: preprocess
+📊 Project: Supply Chain Risk Prediction
+🤖 Model: Bayesian-Optimized LightGBM
+
+============================================================
+RUNNING DATA PREPROCESSING
+============================================================
+[PREPROCESSING] ==================================================
+[PREPROCESSING] STARTING COMPLETE PREPROCESSING PIPELINE
+[PREPROCESSING] ==================================================
+[PREPROCESSING] Loading raw data...
+[PREPROCESSING] Training data shape: (1687861, 23)
+[PREPROCESSING] Test data shape: (242076, 23)
+[PREPROCESSING] Processing training dataset...
+[PREPROCESSING] Handling missing values...
+[PREPROCESSING] Found 129479 missing values in perf_6_month_avg
+[PREPROCESSING] Found 122051 missing values in perf_12_month_avg
+[PREPROCESSING] Found 100894 missing values in lead_time
+[PREPROCESSING] Imputing performance columns using IterativeImputer...
+[PREPROCESSING] Dropped 1 rows with missing values
+[PREPROCESSING] Encoding binary columns...
+[PREPROCESSING] Column potential_issue unique values: ['No' 'Yes']
+[PREPROCESSING] Column deck_risk unique values: ['No' 'Yes']
+[PREPROCESSING] Column oe_constraint unique values: ['No' 'Yes']
+[PREPROCESSING] Column ppap_risk unique values: ['No' 'Yes']
+[PREPROCESSING] Column stop_auto_buy unique values: ['Yes' 'No']
+[PREPROCESSING] Column rev_stop unique values: ['No' 'Yes']
+[PREPROCESSING] Column went_on_backorder unique values: ['No' 'Yes']
+[PREPROCESSING] Removing unnecessary columns...
+[PREPROCESSING] Dropping ID column: sku
+[PREPROCESSING] Creating basic engineered features...
+[PREPROCESSING] Added 8 new features
+[PREPROCESSING] Final dataset shape: (1687860, 30)
+[PREPROCESSING] Processing test dataset...
+[PREPROCESSING] Handling missing values...
+[PREPROCESSING] Found 19102 missing values in perf_6_month_avg
+[PREPROCESSING] Found 17976 missing values in perf_12_month_avg
+[PREPROCESSING] Found 14725 missing values in lead_time
+[PREPROCESSING] Imputing performance columns using IterativeImputer...
+[PREPROCESSING] Dropped 1 rows with missing values
+[PREPROCESSING] Encoding binary columns...
+[PREPROCESSING] Column potential_issue unique values: ['No' 'Yes']
+[PREPROCESSING] Column deck_risk unique values: ['Yes' 'No']
+[PREPROCESSING] Column oe_constraint unique values: ['No' 'Yes']
+[PREPROCESSING] Column ppap_risk unique values: ['No' 'Yes']
+[PREPROCESSING] Column stop_auto_buy unique values: ['Yes' 'No']
+[PREPROCESSING] Column rev_stop unique values: ['No' 'Yes']
+[PREPROCESSING] Column went_on_backorder unique values: ['No' 'Yes']
+[PREPROCESSING] Removing unnecessary columns...
+[PREPROCESSING] Dropping ID column: sku
+[PREPROCESSING] Creating basic engineered features...
+[PREPROCESSING] Added 8 new features
+[PREPROCESSING] Final dataset shape: (242075, 30)
+[PREPROCESSING] Saved processed data to C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE\data\processed\train_processed.csv
+[PREPROCESSING] Saved processed data to C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE\data\processed\test_processed.csv
+[PREPROCESSING] Balancing dataset...
+[PREPROCESSING] Original class distribution:
+[PREPROCESSING]   Class 0: 1676567 samples (99.33%)
+[PREPROCESSING]   Class 1: 11293 samples (0.67%)
+[PREPROCESSING] Balanced class distribution:
+[PREPROCESSING]   Class 0: 11293 samples (50.00%)
+[PREPROCESSING]   Class 1: 11293 samples (50.00%)
+[PREPROCESSING] Dataset size reduced from 1687860 to 22586 samples
+[PREPROCESSING] Saved processed data to C:\Users\shanmukh\Documents\Projects\ML\Risk_assessment_SEM7_MLE\data\processed\train_balanced.csv
+[PREPROCESSING] ==================================================
+[PREPROCESSING] PREPROCESSING PIPELINE COMPLETED SUCCESSFULLY!
+[PREPROCESSING] ==================================================
+
+============================================================
+PREPROCESSING COMPLETED SUCCESSFULLY!
+============================================================
+Balanced training set: (22586, 29)
+Test set: (242075, 29)
+Training target distribution: {0: np.int64(11293), 1: np.int64(11293)}
+
+Processed files saved to:
+- data/processed/train_processed.csv
+- data/processed/test_processed.csv
+- data/processed/train_balanced.csv
+
+✅ PREPROCESS mode completed successfully!
+
+📋 Next steps:
+1. Check the processed data in data/processed/
+2. Run: python main.py --mode train
